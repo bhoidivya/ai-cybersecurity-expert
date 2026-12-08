@@ -1,0 +1,47 @@
+model:
+  # Default lightweight instruct model suitable for 4GB VRAM (GTX 1650) or CPU.
+  # For larger GPUs (16GB+ VRAM), swap to e.g. "Qwen/Qwen2.5-7B-Instruct" or "mistralai/Mistral-7B-Instruct-v0.3".
+  base_model_name: "Qwen/Qwen2.5-1.5B-Instruct"
+  adapter_dir: "models/cybersec-lora"
+  max_seq_length: 1024
+  use_4bit: true
+  bnb_4bit_compute_dtype: "float16"
+  bnb_4bit_quant_type: "nf4"
+  use_double_quant: true
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+
+training:
+  dataset_path: "data/processed/cybersec_train.jsonl"
+  eval_dataset_path: "data/processed/cybersec_eval.jsonl"
+  output_dir: "models/cybersec-lora"
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.05
+  logging_steps: 10
+  save_steps: 50
+  fp16: true
+  bf16: false
+
+generation:
+  max_new_tokens: 512
+  temperature: 0.3
+  top_p: 0.9
+  repetition_penalty: 1.1
+
+api:
+  host: "127.0.0.1"
+  port: 8000
