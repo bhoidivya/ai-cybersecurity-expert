@@ -1,5 +1,9 @@
 # AI Cybersecurity Expert – Fine-Tuned LLM
 
+## Demo
+
+![AI Cybersecurity Expert UI](screenshots/demo.png)
+
 A modular cybersecurity assistant fine-tuned with **QLoRA / LoRA (PEFT)** on cybersecurity instruction datasets, served via **FastAPI** and **Streamlit**.
 
 ## Features
